@@ -34,6 +34,8 @@ function setOverlayInert(active) {
 
   syncLayoutVars();
   window.addEventListener('resize', syncLayoutVars, { passive: true });
+  // Re-measure when the header itself changes size (e.g. once the mobile menu collapses it).
+  if ('ResizeObserver' in window && header) new ResizeObserver(syncLayoutVars).observe(header);
 })();
 
 // Mobile hamburger navigation
