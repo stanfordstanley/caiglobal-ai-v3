@@ -1,0 +1,41 @@
+# Netlify configuration for caiglobal.ai
+#
+# The site is static HTML served from the repository root with no build step.
+# There is deliberately no [build] section: publish directory and build
+# settings stay as configured in the Netlify UI.
+#
+# Server-side 301 redirects for legacy URLs. The HTML redirect stubs
+# (news.html, news/, corridor.html, corridor/, studio/for-investors/) stay in
+# the repo as a fallback for other hosts; on Netlify these rules take
+# precedence because they are forced (force = true).
+# Netlify ignores trailing slashes when matching, so "/news" also covers "/news/".
+
+[[redirects]]
+  from = "/news"
+  to = "/content/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/news.html"
+  to = "/content/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/corridor"
+  to = "/ecosystem/corridor/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/corridor.html"
+  to = "/ecosystem/corridor/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/studio/for-investors"
+  to = "/studio/for-partners/"
+  status = 301
+  force = true
