@@ -270,7 +270,7 @@ function setOverlayInert(active) {
   window.__caiCloseTeamModal = closeModal;
 })();
 
-// Team filter tabs (Leadership / Advisory / Fellows)
+// Team filter tabs (Leadership / Advisory)
 (function () {
   const nav = document.querySelector('.team-filter-nav');
   const groupsWrap = document.querySelector('.team-groups');
