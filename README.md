@@ -23,7 +23,7 @@ Live site: `https://caiglobal.ai`
 ├── future-leaders/         # Future Leaders Initiative
 ├── connect.html            # Contact
 ├── terms.html · privacy.html
-├── 404.html                # GitHub Pages not-found page
+├── 404.html                # Not-found page (served automatically by Netlify)
 ├── robots.txt · sitemap.xml
 ├── news.html · news/       # Redirect → /content/
 ├── corridor.html · corridor/  # Redirect → /ecosystem/corridor/
@@ -37,20 +37,21 @@ Live site: `https://caiglobal.ai`
 │   ├── cai-favicon-dark.png
 │   ├── books/ · content/ · ecosystem/ · team/
 ├── research/               # White paper PDFs
-├── CNAME                   # Custom domain (caiglobal.ai)
-└── .nojekyll               # GitHub Pages — disable Jekyll
+├── netlify.toml            # Netlify 301 redirects (no build settings)
+├── CNAME                   # GitHub Pages leftover — unused on Netlify, kept as fallback
+└── .nojekyll               # GitHub Pages leftover — unused on Netlify, kept as fallback
 ```
 
 ## Navigation
 
-| Label     | URL           |
-|-----------|---------------|
-| Team      | `/team.html`  |
-| Content   | `/content/`   |
-| Studio    | `/studio.html`|
-| Portfolio | `/portfolio.html` |
-| Ecosystem | `/ecosystem/` |
-| Connect   | `/connect.html` |
+| Label     | Source file / link | Live URL |
+|-----------|--------------------|----------|
+| Team      | `/team.html`       | `/team` |
+| Content   | `/content/`        | `/content/` |
+| Studio    | `/studio.html`     | `/studio` |
+| Portfolio | `/portfolio.html`  | `/portfolio` |
+| Ecosystem | `/ecosystem/`      | `/ecosystem/` |
+| Connect   | `/connect.html`    | `/connect` |
 
 Footer adds Studio subpages, Future Leaders, Terms, Privacy, and social links.
 
@@ -68,12 +69,25 @@ Three sections with sticky sub-navigation:
 - **Logo & favicon** — PNG assets in `img/`; paths are root-relative (`/img/...`)
 - **Redirects** — `/news`, `/news.html` → Content; `/corridor`, `/corridor.html` → `/ecosystem/corridor/`
 - **Legacy** — `/studio/for-investors/` redirects to `/studio/for-partners/`
+- On Netlify these are real 301s from `netlify.toml`; the HTML redirect stubs remain as a fallback for other hosts.
 
-## Deploying with GitHub Pages
+## Hosting and deployment (Netlify)
 
-1. Push to GitHub, branch `main`.
-2. **Settings → Pages** → Source: `Deploy from a branch`, branch `main`, folder `/ (root)`.
-3. Custom domain `caiglobal.ai` is set via `CNAME` + DNS.
+The live site is served by **Netlify** (verified Dec 2026: DNS for `caiglobal.ai` points to Netlify, responses carry `Server: Netlify`). It is **not** served by GitHub Pages, even though `CNAME` and `.nojekyll` are still in the repo.
+
+- **Source:** this repository, branch `main`, published from the repository root. There is no build step.
+- **Deploy:** the live site matches the latest commit on `main`, which suggests Netlify auto-deploys on push. Confirm in the Netlify dashboard (Site configuration → Build & deploy) before relying on it.
+- **Configuration:** `netlify.toml` holds only redirect rules. Publish directory and build settings stay in the Netlify UI.
+- **Domain:** `caiglobal.ai` is the primary domain; `http://` and `www.` 301 to `https://caiglobal.ai/`. Domain and HTTPS are managed in Netlify (Domain management), not by `CNAME`.
+
+### URL policy
+
+Netlify's Pretty URLs option rewrites internal links at deploy time, so `/team.html` is served and linked as `/team`. Canonical URLs follow that:
+
+- Root pages use clean URLs: `/team`, `/studio`, `/portfolio`, `/connect`, `/terms`, `/privacy`.
+- Folder pages keep the trailing slash: `/content/`, `/ecosystem/`, `/studio/for-founders/`, etc.
+- Source files keep `.html` links, so pages still work when opened locally. The `.html` addresses still return 200 on the live site; their canonical tag points search engines to the clean URL.
+- When adding a page, add its canonical URL to `CANONICAL` in `scripts/sync-chrome.mjs` and to `sitemap.xml`.
 
 ## Design system
 

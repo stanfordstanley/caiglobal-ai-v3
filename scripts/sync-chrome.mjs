@@ -21,12 +21,12 @@ const SKIP = new Set([
 
 const CANONICAL = {
   'index.html': 'https://caiglobal.ai/',
-  'team.html': 'https://caiglobal.ai/team.html',
-  'studio.html': 'https://caiglobal.ai/studio.html',
-  'portfolio.html': 'https://caiglobal.ai/portfolio.html',
-  'connect.html': 'https://caiglobal.ai/connect.html',
-  'terms.html': 'https://caiglobal.ai/terms.html',
-  'privacy.html': 'https://caiglobal.ai/privacy.html',
+  'team.html': 'https://caiglobal.ai/team',
+  'studio.html': 'https://caiglobal.ai/studio',
+  'portfolio.html': 'https://caiglobal.ai/portfolio',
+  'connect.html': 'https://caiglobal.ai/connect',
+  'terms.html': 'https://caiglobal.ai/terms',
+  'privacy.html': 'https://caiglobal.ai/privacy',
   'content/index.html': 'https://caiglobal.ai/content/',
   'ecosystem/index.html': 'https://caiglobal.ai/ecosystem/',
   'ecosystem/network/index.html': 'https://caiglobal.ai/ecosystem/network/',
