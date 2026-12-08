@@ -33,6 +33,7 @@ const CANONICAL = {
   'ecosystem/corridor/index.html': 'https://caiglobal.ai/ecosystem/corridor/',
   'ecosystem/suzhou/index.html': 'https://caiglobal.ai/ecosystem/suzhou/',
   'future-leaders/index.html': 'https://caiglobal.ai/future-leaders/',
+  'future-leaders/launchpad/index.html': 'https://caiglobal.ai/future-leaders/launchpad/',
   'studio/for-founders/index.html': 'https://caiglobal.ai/studio/for-founders/',
   'studio/for-companies/index.html': 'https://caiglobal.ai/studio/for-companies/',
   'studio/for-partners/index.html': 'https://caiglobal.ai/studio/for-partners/',
