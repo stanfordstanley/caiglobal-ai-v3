@@ -1011,6 +1011,9 @@ section.block.fli-featured{padding:56px 0;}
 #dates .advisory-row p{margin-top:0;}
 #dates .advisory-row strong{color:var(--ink);}
 
+.lp-hero-lead a{color:#fff;text-decoration:underline;text-decoration-color:var(--accent-light);text-underline-offset:3px}
+.lp-hero-lead a:hover{color:var(--accent-light)}
+
 /* Motion / a11y ---------------------------------------------------------------*/
 .reveal{opacity:1;transform:none;}
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
