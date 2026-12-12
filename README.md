@@ -22,6 +22,7 @@ Live site: `https://caiglobal.ai`
 ├── ecosystem/suzhou/       # Suzhou AI × Life Science case study
 ├── future-leaders/         # Future Leaders Initiative
 ├── connect.html            # Contact
+├── meeting.html            # Meeting hub (/meeting); Zoom link from netlify/functions/meeting-config.mjs
 ├── terms.html · privacy.html
 ├── 404.html                # Not-found page (served automatically by Netlify)
 ├── robots.txt · sitemap.xml
@@ -37,6 +38,7 @@ Live site: `https://caiglobal.ai`
 │   ├── cai-favicon-dark.png
 │   ├── books/ · content/ · ecosystem/ · team/
 ├── research/               # White paper PDFs
+├── netlify/functions/      # meeting-config: serves NEXT_PUBLIC_CAI_ZOOM_MEETING_URL to /meeting
 ├── netlify.toml            # Netlify 301 redirects (no build settings)
 ├── CNAME                   # GitHub Pages leftover — unused on Netlify, kept as fallback
 └── .nojekyll               # GitHub Pages leftover — unused on Netlify, kept as fallback
@@ -88,6 +90,13 @@ Netlify's Pretty URLs option rewrites internal links at deploy time, so `/team.h
 - Folder pages keep the trailing slash: `/content/`, `/ecosystem/`, `/studio/for-founders/`, etc.
 - Source files keep `.html` links, so pages still work when opened locally. The `.html` addresses still return 200 on the live site; their canonical tag points search engines to the clean URL.
 - When adding a page, add its canonical URL to `CANONICAL` in `scripts/sync-chrome.mjs` and to `sitemap.xml`.
+
+## Meeting hub (`/meeting`)
+
+The Join button reads the Zoom link at runtime from `/api/meeting-config`, a Netlify Function that returns the `NEXT_PUBLIC_CAI_ZOOM_MEETING_URL` environment variable (set it in Netlify → Site configuration → Environment variables, with the Functions scope). Only `https` links on Zoom domains are returned. If the variable is unset or invalid, or the page is opened locally, the page shows a message asking visitors to use their invitation instead of a button.
+
+- Never put a Zoom host key, passcode or other credential in the repository.
+- Prefer a per-event meeting link with a waiting room over a permanent Personal Meeting ID; clear the variable when no public meeting is running.
 
 ## Design system
 

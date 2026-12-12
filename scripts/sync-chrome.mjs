@@ -25,6 +25,7 @@ const CANONICAL = {
   'studio.html': 'https://caiglobal.ai/studio',
   'portfolio.html': 'https://caiglobal.ai/portfolio',
   'connect.html': 'https://caiglobal.ai/connect',
+  'meeting.html': 'https://caiglobal.ai/meeting',
   'terms.html': 'https://caiglobal.ai/terms',
   'privacy.html': 'https://caiglobal.ai/privacy',
   'content/index.html': 'https://caiglobal.ai/content/',
