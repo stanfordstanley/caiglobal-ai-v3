@@ -1068,3 +1068,4 @@ html[lang^="zh"] body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Micr
 html[lang^="zh"] h1,html[lang^="zh"] h2,html[lang^="zh"] h3,html[lang^="zh"] h4{font-family:'Space Grotesk','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;letter-spacing:0;}
 html[lang^="zh"] .kicker,html[lang^="zh"] .mono,html[lang^="zh"] .tag{font-family:'IBM Plex Mono','PingFang SC','Microsoft YaHei','Noto Sans SC',monospace;}
 .lp-notice-lang{font-size:13px;color:var(--silver);}
+.footer-col a.footer-meetings{margin-bottom:16px;}
