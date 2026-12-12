@@ -1058,3 +1058,5 @@ section.block.fli-featured{padding:56px 0;}
 .mt-cta-row{margin-top:28px;}
 @media(max-width:960px){.mt-join{grid-template-columns:1fr;gap:40px;}}
 @media(max-width:560px){.mt-hero .hero-cta .btn,.mt-cta-row .btn{width:100%;justify-content:center;}}
+.partner-card-media--photo{position:relative;margin:0;}
+.partner-card-media--photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.04em;color:#fff;background:linear-gradient(transparent,rgba(10,27,51,0.85));}
