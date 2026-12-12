@@ -1060,3 +1060,11 @@ section.block.fli-featured{padding:56px 0;}
 @media(max-width:560px){.mt-hero .hero-cta .btn,.mt-cta-row .btn{width:100%;justify-content:center;}}
 .partner-card-media--photo{position:relative;margin:0;}
 .partner-card-media--photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.04em;color:#fff;background:linear-gradient(transparent,rgba(10,27,51,0.85));}
+
+/* Language switch + Chinese pages ---------------------------------------- */
+.lang-switch{flex-shrink:0;padding:5px 10px;font-size:12.5px;font-weight:500;color:var(--silver);border:1px solid var(--line);border-radius:var(--radius);white-space:nowrap;}
+.lang-switch:hover{color:var(--accent);border-color:var(--accent);}
+html[lang^="zh"] body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;line-height:1.75;}
+html[lang^="zh"] h1,html[lang^="zh"] h2,html[lang^="zh"] h3,html[lang^="zh"] h4{font-family:'Space Grotesk','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;letter-spacing:0;}
+html[lang^="zh"] .kicker,html[lang^="zh"] .mono,html[lang^="zh"] .tag{font-family:'IBM Plex Mono','PingFang SC','Microsoft YaHei','Noto Sans SC',monospace;}
+.lp-notice-lang{font-size:13px;color:var(--silver);}
